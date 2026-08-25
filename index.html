@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Contacts</title>
+    <meta name="description" content="Manager contacts — phone, email, social media">
+    <meta name="theme-color" content="#233464">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <!-- TOP BAR (like Interpol) -->
+    <div class="top-utility">
+        <div class="top-utility-inner">
+            <span class="top-utility-text" data-i18n="footer_note">Manager business card website</span>
+            <div class="lang-select-wrap">
+                <i class="fas fa-globe"></i>
+                <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="uk">Українська</option>
+                    <option value="ru">Русский</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="it">Italiano</option>
+                    <option value="pt">Português</option>
+                    <option value="pl">Polski</option>
+                    <option value="nl">Nederlands</option>
+                    <option value="cs">Čeština</option>
+                    <option value="sk">Slovenčina</option>
+                    <option value="hu">Magyar</option>
+                    <option value="ro">Română</option>
+                    <option value="bg">Български</option>
+                    <option value="el">Ελληνικά</option>
+                    <option value="sv">Svenska</option>
+                    <option value="no">Norsk</option>
+                    <option value="da">Dansk</option>
+                    <option value="fi">Suomi</option>
+                    <option value="hr">Hrvatski</option>
+                    <option value="sr">Srpski</option>
+                    <option value="sl">Slovenščina</option>
+                    <option value="lt">Lietuvių</option>
+                    <option value="lv">Latviešu</option>
+                    <option value="et">Eesti</option>
+                    <option value="ga">Gaeilge</option>
+                    <option value="mt">Malti</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-block">
+                <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+                <div class="logo-text">
+                    <span class="company-name" data-i18n="company">INTERPOL</span>
+                    <span class="company-sub">Official contact</span>
+                </div>
+            </div>
+            <nav class="nav" id="main-nav">
+                <a href="#contacts" data-i18n="nav_contacts" onclick="closeMenu()">Contacts</a>
+                <a href="#about" data-i18n="nav_about" onclick="closeMenu()">About</a>
+                <a href="#form" data-i18n="nav_message" onclick="closeMenu()">Message</a>
+            </nav>
+            <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO BAND (like Interpol country page) -->
+    <section class="hero-band" id="contacts">
+        <div class="hero-band-inner">
+            <div class="hero-accent"></div>
+            <div class="hero-content">
+                <div class="photo-block">
+                    <img src="photo.jpg" alt="Manager photo" class="photo"
+                         onerror="this.src='https://via.placeholder.com/160x160/233464/ffffff?text=PHOTO'">
+                    <span class="status online" title="Online"></span>
+                </div>
+                <div class="hero-info">
+                    <h1 class="name">Daniel Kubo</h1>
+                    <p class="position" data-i18n="position">National Central Bureaux</p>
+                    <p class="tagline" data-i18n="tagline">I will help you find the best solution</p>
+                    <div class="hero-actions">
+                        <a href="tel:+380XXXXXXXXX" class="btn btn-primary">
+                            <i class="fas fa-phone"></i> <span data-i18n="call">Call</span>
+                        </a>
+                        <a href="https://t.me/username" class="btn btn-telegram" target="_blank">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main">
+        <!-- CONTACT DETAILS (Interpol-style info rows) -->
+        <section class="panel">
+            <div class="panel-accent"></div>
+            <div class="panel-body">
+                <h2 class="panel-title"><i class="fas fa-address-card"></i> <span data-i18n="nav_contacts">Contacts</span></h2>
+
+                <div class="info-list">
+                    <a href="tel:+380XXXXXXXXX" class="info-row">
+                        <span class="info-label" data-i18n="mobile">Mobile</span>
+                        <span class="info-value" id="phone-text">+38 (0XX) XXX-XX-XX</span>
+                        <button class="copy-btn" onclick="copyText('phone-text', event)" title="Copy"><i class="fas fa-copy"></i></button>
+                    </a>
+                    <a href="mailto:email@example.com" class="info-row">
+                        <span class="info-label" data-i18n="email">Email</span>
+                        <span class="info-value" id="email-text">email@example.com</span>
+                        <button class="copy-btn" onclick="copyText('email-text', event)" title="Copy"><i class="fas fa-copy"></i></button>
+                    </a>
+                    <div class="info-row static">
+                        <span class="info-label" data-i18n="hours">Working hours</span>
+                        <span class="info-value" data-i18n="hours_value">Mon–Fri: 9:00 – 18:00</span>
+                    </div>
+                    <div class="info-row static">
+                        <span class="info-label" data-i18n="city">City</span>
+                        <span class="info-value" data-i18n="city_value">Kyiv, Ukraine</span>
+                    </div>
+                </div>
+
+                <div class="socials">
+                    <a href="https://instagram.com/username" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/username" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/username" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="panel" id="about">
+            <div class="panel-accent"></div>
+            <div class="panel-body">
+                <h2 class="panel-title"><i class="fas fa-user"></i> <span data-i18n="about_title">About me</span></h2>
+                <p class="about-text" data-i18n="about_text">
+                    I have over 5 years of experience in sales. I help clients find optimal solutions,
+                    advise on products and accompany the deal from the first call to the final result.
+                </p>
+                <div class="skills">
+                    <span class="skill" data-i18n="skill1">Consultations</span>
+                    <span class="skill" data-i18n="skill2">Solution selection</span>
+                    <span class="skill" data-i18n="skill3">Deal support</span>
+                    <span class="skill" data-i18n="skill4">24/7 Support</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="panel">
+            <div class="panel-accent"></div>
+            <div class="panel-body">
+                <h2 class="panel-title"><i class="fas fa-briefcase"></i> <span data-i18n="services_title">How I can help</span></h2>
+                <div class="services">
+                    <div class="service">
+                        <i class="fas fa-comments"></i>
+                        <h3 data-i18n="s1_title">Consultation</h3>
+                        <p data-i18n="s1_text">Free consultation on your request</p>
+                    </div>
+                    <div class="service">
+                        <i class="fas fa-search"></i>
+                        <h3 data-i18n="s2_title">Selection</h3>
+                        <p data-i18n="s2_text">I will find the best option for your budget</p>
+                    </div>
+                    <div class="service">
+                        <i class="fas fa-handshake"></i>
+                        <h3 data-i18n="s3_title">Deal</h3>
+                        <p data-i18n="s3_text">Support from application to signing</p>
+                    </div>
+                    <div class="service">
+                        <i class="fas fa-headset"></i>
+                        <h3 data-i18n="s4_title">Support</h3>
+                        <p data-i18n="s4_text">I stay in touch after the purchase</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section class="panel" id="form">
+            <div class="panel-accent"></div>
+            <div class="panel-body">
+                <h2 class="panel-title"><i class="fas fa-paper-plane"></i> <span data-i18n="form_title">Send a message</span></h2>
+                <form class="contact-form" onsubmit="return sendForm(event)">
+                    <div class="form-row">
+                        <input type="text" id="form-name" data-i18n-placeholder="ph_name" placeholder="Your name" required>
+                        <input type="tel" id="form-phone" data-i18n-placeholder="ph_phone" placeholder="Phone" required>
+                    </div>
+                    <input type="email" id="form-email" data-i18n-placeholder="ph_email" placeholder="Email (optional)">
+                    <textarea id="form-message" rows="4" data-i18n-placeholder="ph_message" placeholder="Your message..." required></textarea>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="send">Send</span>
+                    </button>
+                    <p class="form-note" data-i18n="form_note">By clicking Send you agree to data processing</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p data-i18n="footer">© 2026 Company Name. All rights reserved.</p>
+            <p class="footer-note" data-i18n="footer_note">Manager business card website</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" data-i18n="copied">Copied!</div>
+
+    <script src="i18n.js"></script>
+    <script>
+        function copyText(id, event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            });
+        }
+
+        function sendForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const message = document.getElementById('form-message').value;
+            const subject = encodeURIComponent('Message from website from ' + name);
+            const body = encodeURIComponent(
+                'Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\n\nMessage:\n' + message
+            );
+            window.location.href = 'mailto:email@example.com?subject=' + subject + '&body=' + body;
+            return false;
+        }
+
+        function toggleMenu() {
+            document.getElementById('main-nav').classList.toggle('open');
+            document.getElementById('burger').classList.toggle('open');
+        }
+
+        function closeMenu() {
+            document.getElementById('main-nav').classList.remove('open');
+            document.getElementById('burger').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
